@@ -1,0 +1,14 @@
+diff --git a/configure.ac b/configure.ac
+index e256ea5e8..dd78a01c3 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -2678 +2678 @@ AS_IF([test `uname -s` = "Linux" -o `uname -s` = "FreeBSD" -o `uname -s` = "Darw
+-AS_IF([test `uname -s` = "Darwin" -a "$external_toolchain_app" != "yes"],
++AS_IF([test `uname -s` = "Darwin" -a "$host_os" != "emscripten" -a "$external_toolchain_app" != "yes"],
+diff --git a/engine/external/openssl/ExternalProject_openssl.mk b/engine/external/openssl/ExternalProject_openssl.mk
+index 542b84ce3..d55a613de 100644
+--- a/engine/external/openssl/ExternalProject_openssl.mk
++++ b/engine/external/openssl/ExternalProject_openssl.mk
+@@ -58 +58 @@ OPENSSL_PLATFORM := \
+-	    $(if $(filter EMSCRIPTEN,$(OS)),no-engine no-dso no-dgram no-srtp no-err no-ocsp no-psk no-ts no-asm) \
++	    $(if $(filter EMSCRIPTEN,$(OS)),gcc no-engine no-dso no-dgram no-srtp no-err no-ocsp no-psk no-ts no-asm -pthread) \

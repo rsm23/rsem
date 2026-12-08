@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SlideInk Open-Source Notices</title>
+  <style>
+    body { margin: 0; background: #f2f6ff; color: #101c43; font: 17px/1.65 system-ui, sans-serif; }
+    main { max-width: 46rem; margin: auto; padding: 3rem 1.5rem; }
+    h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.08; }
+    h2 { margin-top: 2rem; font-size: 1.35rem; }
+    a { color: #2152b3; text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #2152b3; outline-offset: 4px; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>SlideInk Open-Source Notices</h1>
+  <p>SlideInk 1.0.0 build 8 for Android and iOS includes a WebAssembly build of Collabora Online and its LibreOffice engine. The source code is available under the licenses in the linked source trees.</p>
+
+  <h2>Source code and licenses</h2>
+  <ul>
+    <li><a href="https://github.com/CollaboraOnline/online.mirror/tree/9c39ce684f62fc90b4a9168e534c2cfd5de1faf9">Collabora Online and the bundled LibreOffice engine source at the release revision</a></li>
+    <li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/translations/+/cb6093201d3db06cb268ba9c1ba91ab717998174/">Office translations at the release revision</a></li>
+    <li><a href="slideink-office-build.patch" download>SlideInk’s changes to the upstream build files</a></li>
+    <li><a href="https://github.com/CollaboraOnline/online.mirror/blob/9c39ce684f62fc90b4a9168e534c2cfd5de1faf9/COPYING">Collabora license</a>, <a href="https://github.com/CollaboraOnline/online.mirror/blob/9c39ce684f62fc90b4a9168e534c2cfd5de1faf9/engine/COPYING">LibreOffice licenses</a>, and <a href="https://github.com/CollaboraOnline/online.mirror/blob/9c39ce684f62fc90b4a9168e534c2cfd5de1faf9/THIRDPARTYLICENSES">third-party notices</a></li>
+  </ul>
+
+  <h2>Build configuration</h2>
+  <p>Run <code>git apply --unidiff-zero slideink-office-build.patch</code> at the root of the pinned checkout and use Emscripten 4.0.23. Configure the engine in <code>engine/</code> with <code>./autogen.sh --with-distro=CPWASM-LOKit --with-package-format=emscripten --with-wasm-module='writer calc impress' --without-myspell-dicts --disable-symbols --disable-debug --without-java --with-lang=en-US</code>.</p>
+  <p>Follow the <a href="https://github.com/CollaboraOnline/online.mirror/blob/9c39ce684f62fc90b4a9168e534c2cfd5de1faf9/wasm/README.no-container.md">upstream frontend build guide</a>. Link the Wasm target with <code>-O3</code>, <code>-s ASSERTIONS=0</code>, <code>-s STACK_SIZE=8388608</code>, <code>-s DEFAULT_PTHREAD_STACK_SIZE=8388608</code>, <code>-s STACK_OVERFLOW_CHECK=1</code> and <code>-s SUPPORT_LONGJMP=wasm</code>. Omit <code>-g</code> for the optimized link. Check out the translations revision under <code>engine/translations</code> before running <code>make -C browser build-cool</code>.</p>
+
+  <h2>Sample material</h2>
+  <p>The educational lecture sample credits NASA for its Apollo imagery. The Inter font is distributed under the <a href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License 1.1</a>.</p>
+  <p>For help obtaining this source, email <a href="mailto:rahmani@seifelmoulouk.com?subject=SlideInk%20Open%20Source">rahmani@seifelmoulouk.com</a>.</p>
+</main>
+</body>
+</html>
