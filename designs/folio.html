@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Folio — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      body {
+        color: #222824;
+        background: #fafbf8;
+        padding: 0 4vw;
+        max-width: 1800px;
+        margin: auto;
+      }
+      header,
+      footer,
+      .intro,
+      .caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        height: 92px;
+      }
+      .brand {
+        font:
+          italic bold 34px Georgia,
+          serif;
+        letter-spacing: -0.08em;
+        text-decoration: none;
+      }
+      h1,
+      h2 {
+        font:
+          normal min(9.4vw, 169px)/1 Georgia,
+          "Times New Roman",
+          serif;
+        letter-spacing: -0.075em;
+        text-align: center;
+      }
+      h1 {
+        margin: 5vw 0 3vw;
+      }
+      .intro {
+        flex-direction: column;
+        text-align: center;
+        gap: 26px;
+        margin: auto auto 5vw;
+        max-width: 500px;
+        font-size: clamp(18px, 1.55vw, 25px);
+        letter-spacing: -0.03em;
+      }
+      .intro a {
+        font-size: 16px;
+      }
+      #work {
+        display: grid;
+        grid-template-columns: 1.13fr 1fr;
+        gap: 6vw 3vw;
+        align-items: start;
+      }
+      .piece:nth-child(2) {
+        margin-top: 7vw;
+      }
+      .piece:nth-child(3) {
+        margin-top: -7vw;
+      }
+      .mat {
+        background: var(--mat);
+        aspect-ratio: 1.32;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .mat img {
+        width: 82%;
+        box-shadow: 0 1.7vw 2.8vw -1vw #1622196b;
+        border-radius: 0.5vw;
+        transform: rotate(-5deg);
+      }
+      .piece:nth-child(even) img {
+        transform: rotate(5deg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .mat img {
+          transition: transform 0.45s;
+        }
+        .piece:hover img {
+          transform: rotate(0) scale(1.05);
+        }
+      }
+      .caption {
+        margin-top: 14px;
+        gap: 10px;
+      }
+      .caption strong,
+      h2 {
+        font:
+          normal clamp(30px, 3vw, 54px) Georgia,
+          serif;
+        letter-spacing: -0.05em;
+      }
+      .caption span {
+        font-size: 15px;
+      }
+      #about {
+        margin: 9vw auto;
+        max-width: 700px;
+        font:
+          clamp(21px, 2.1vw, 36px)/1.35 Georgia,
+          serif;
+        letter-spacing: -0.025em;
+      }
+      #about h2 {
+        text-align: left;
+        margin-bottom: 0.6em;
+      }
+      footer {
+        padding: 30px 0 50px;
+        border-top: 1px solid #abb8b3;
+      }
+      dialog h2 {
+        text-align: left;
+      }
+      @media (max-width: 720px) {
+        header {
+          height: 72px;
+          font-size: 14px;
+        }
+        h1 {
+          font-size: 16vw;
+          margin: 44px auto 28px;
+        }
+        .intro {
+          margin-bottom: 48px;
+          max-width: 90%;
+        }
+        #work {
+          display: block;
+        }
+        #work .piece {
+          display: block;
+          width: 100%;
+          margin: 0 0 42px;
+        }
+        .caption {
+          margin-top: 8px;
+        }
+        .caption span {
+          font-size: 13px;
+        }
+        #about {
+          margin: 60px auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">sr.</a>
+      <nav>
+        <a href="#work">Work</a><a href="#about">About</a
+        ><a href="../cv.pdf">CV ↗</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Seif El Moulouk Rahmani</h1>
+      <div class="intro">
+        <p>
+          I’m a full-stack developer. I build tools for people who write code,
+          run servers and talk to customers.
+        </p>
+        <a href="mailto:rahmani@seifelmoulouk.com">rahmani@seifelmoulouk.com</a>
+      </div>
+      <section id="work" aria-label="Open-source projects"></section>
+      <section id="about"><h2>About me</h2></section>
+    </main>
+    <footer></footer>
+    <dialog aria-label="Project details">
+      <button data-close aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <script src="shared.js"></script>
+    <script>
+      const mats = ["#b5c8ae", "#ffc69e", "#c7c3ec", "#add8e4"];
+      document.querySelector("#work").innerHTML = projects
+        .map(
+          (p, i) =>
+            `<button class="piece" data-project="${i}" style="--mat:${mats[i]}"><span class="mat"><img src="${p.image}" alt=""></span><span class="caption"><strong>${p.name}</strong><span>${p.type} ↗</span></span></button>`,
+        )
+        .join("");
+      document.querySelector("#about").insertAdjacentHTML("beforeend", about);
+      document.querySelector("footer").innerHTML =
+        contact + '<a href="index.html">All designs</a>';
+    </script>
+  </body>
+</html>

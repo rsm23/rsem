@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Signal — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      body {
+        background: #182fce;
+        color: #f5faff;
+        --lime: #e2ff85;
+      }
+      header,
+      section,
+      footer {
+        max-width: 1600px;
+        margin: auto;
+        padding: 0 6vw;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 98px;
+      }
+      header a:first-child {
+        font-weight: bold;
+      }
+      .logo {
+        font-size: 27px;
+        letter-spacing: -2px;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--lime);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 52% 48%;
+        align-items: center;
+        padding-block: 5vw 8vw;
+      }
+      h1 {
+        font-size: min(7.7vw, 124px);
+        letter-spacing: -0.079em;
+        line-height: 0.92;
+        font-weight: 550;
+      }
+      .hero p {
+        margin: 36px 0;
+        max-width: 385px;
+        font-size: clamp(18px, 1.55vw, 24px);
+        line-height: 1.35;
+        letter-spacing: -0.025em;
+      }
+      .cta {
+        display: inline-flex;
+        gap: 38px;
+        border-radius: 40px;
+        padding: 14px 24px;
+        background: var(--lime);
+        color: #101c83;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      svg {
+        width: 110%;
+        margin-left: -5%;
+        display: block;
+        cursor: crosshair;
+      }
+      #work {
+        background: #f4f6fb;
+        color: #1429bd;
+      }
+      section:not(.hero) {
+        padding-block: 58px 90px;
+      }
+      h2 {
+        font-size: clamp(32px, 4vw, 70px);
+        font-weight: 500;
+        letter-spacing: -0.055em;
+      }
+      .row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 14% 40% 1fr auto;
+        align-items: center;
+        border-top: 1px solid;
+        padding: 20px 0;
+        gap: 2%;
+        margin-top: 6px;
+      }
+      .row img {
+        aspect-ratio: 1.7;
+        object-fit: cover;
+        object-position: top;
+      }
+      .row strong {
+        font-size: clamp(24px, 3vw, 54px);
+        letter-spacing: -0.055em;
+      }
+      .row:hover {
+        background: #e2ff85;
+      }
+      #about {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        font-size: clamp(19px, 2vw, 32px);
+        letter-spacing: -0.03em;
+      }
+      footer {
+        padding-block: 36px;
+        border-top: 1px solid #ffffff66;
+      }
+      footer a:last-child {
+        margin-left: auto;
+      }
+      @media (max-width: 740px) {
+        header {
+          height: 74px;
+          font-size: 14px;
+        }
+        .logo {
+          font-size: 22px;
+        }
+        .hero,
+        #about {
+          display: block;
+        }
+        .hero {
+          padding-block: 44px 20px;
+        }
+        h1 {
+          font-size: 15vw;
+        }
+        .hero p {
+          margin: 24px 0;
+        }
+        svg {
+          width: 96%;
+          margin: 12px auto 0;
+          max-width: 390px;
+        }
+        .row {
+          grid-template-columns: 25% 1fr auto;
+          gap: 5%;
+        }
+        .row span {
+          display: none;
+        }
+        section:not(.hero) {
+          padding-block: 38px;
+        }
+        h2 {
+          margin-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="index.html">sem<span>✳</span></a>
+      <nav>
+        <a href="#work">Projects</a><a href="#about">About</a
+        ><a href="mailto:rahmani@seifelmoulouk.com">Contact ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Seif El<br />Moulouk<br />Rahmani</h1>
+          <p>
+            Full-stack developer building open-source tools for the web and
+            desktop.
+          </p>
+          <a class="cta" href="#work">Explore projects <span>↓</span></a>
+        </div>
+        <svg
+          viewBox="-320 -320 640 640"
+          aria-hidden="true"
+          fill="none"
+          stroke="#e2ff85"
+          stroke-width="1.6"
+        ></svg>
+      </section>
+      <div id="work">
+        <section>
+          <h2>Selected projects</h2>
+          <div id="rows"></div>
+        </section>
+      </div>
+      <section id="about">
+        <h2>About me</h2>
+        <div></div>
+      </section>
+    </main>
+    <footer></footer>
+    <dialog aria-label="Project details">
+      <button data-close aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <script src="shared.js"></script>
+    <script>
+      document.querySelector("#rows").innerHTML = projects
+        .map(
+          (p, i) =>
+            `<button class="row" data-project="${i}"><img alt="" src="${p.image}"><strong>${p.name}</strong><span>${p.type}</span><b>＋</b></button>`,
+        )
+        .join("");
+      document.querySelector("#about div").innerHTML = about;
+      document.querySelector("footer").innerHTML =
+        contact + '<a href="index.html">All designs</a>';
+      // Project rings along a trefoil, varying the tube width with depth.
+      const art = document.querySelector("svg");
+      const rings = Array.from({ length: 156 }, () =>
+        art.appendChild(document.createElementNS(art.namespaceURI, "ellipse")),
+      );
+      function draw(phase) {
+        rings.forEach((ring, i) => {
+          const t = (i * Math.PI * 2) / rings.length,
+            s = t * 2 + phase;
+          const x = 60 * (Math.sin(t) + 2 * Math.sin(s)),
+            y = 60 * (Math.cos(t) - 2 * Math.cos(s));
+          const angle = Math.atan2(
+            -Math.sin(t) + 4 * Math.sin(s),
+            Math.cos(t) + 4 * Math.cos(s),
+          );
+          ring.setAttribute(
+            "transform",
+            `rotate(-24) translate(${x} ${y}) rotate(${(angle * 180) / Math.PI})`,
+          );
+          ring.setAttribute("rx", 32 + 23 * Math.sin(3 * t + phase));
+          ring.setAttribute("ry", 83 + 19 * Math.cos(3 * t + phase));
+        });
+      }
+      draw(0);
+      if (
+        matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)")
+          .matches
+      ) {
+        art.onpointermove = (e) =>
+          draw(
+            (e.clientX - art.getBoundingClientRect().left) / art.clientWidth -
+              0.5,
+          );
+        art.onpointerleave = () => draw(0);
+      }
+    </script>
+  </body>
+</html>

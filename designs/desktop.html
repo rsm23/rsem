@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Desktop — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      body {
+        color: #262040;
+        background: #b8afff;
+        font:
+          16px/1.5 "Trebuchet MS",
+          Arial,
+          sans-serif;
+      }
+      .wall {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      header,
+      footer,
+      .window {
+        background: #fffcf4;
+        border: 2px solid;
+        border-radius: 12px;
+        box-shadow: 4px 5px #30264a;
+      }
+      header,
+      footer {
+        display: flex;
+        align-items: center;
+        padding: 10px 24px;
+        gap: 22px;
+      }
+      header {
+        border-width: 0 0 2px;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      header strong {
+        margin-right: auto;
+        letter-spacing: -0.04em;
+        font-size: 20px;
+      }
+      header a {
+        text-decoration: none;
+      }
+      main {
+        width: min(88%, 1060px);
+        margin: clamp(60px, 10vh, 160px) auto 120px;
+        display: grid;
+        grid-template-columns: 1fr minmax(200px, 28%);
+        align-items: center;
+        gap: 10%;
+      }
+      .window {
+        width: min(100%, 580px);
+        position: relative;
+        justify-self: center;
+        overflow: hidden;
+      }
+      .bar {
+        background: #ffb6d6;
+        padding: 8px 14px;
+        border-bottom: 2px solid;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: bold;
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+      }
+      .bar:before,
+      .bar:after {
+        content: "";
+        flex: 1;
+        height: 8px;
+        background: repeating-linear-gradient(
+          #332745 0 2px,
+          transparent 2px 4px
+        );
+      }
+      .bar button {
+        order: 1;
+        border: 2px solid;
+        border-radius: 5px;
+        width: 26px;
+        line-height: 21px;
+        text-align: center;
+        background: #fffcf4;
+        font-size: 20px;
+      }
+      article {
+        padding: clamp(22px, 3vw, 48px);
+        max-height: 62dvh;
+        overflow: auto;
+      }
+      h1 {
+        font-size: clamp(36px, 4.4vw, 63px);
+        letter-spacing: -0.065em;
+        line-height: 1.04;
+        margin-bottom: 22px;
+      }
+      article p {
+        font-size: 19px;
+        max-width: 38ch;
+      }
+      article button,
+      article nav a {
+        display: inline-block;
+        background: #ffdb65;
+        padding: 9px 18px;
+        font-weight: bold;
+        border: 2px solid;
+        border-radius: 7px;
+        box-shadow: 3px 3px;
+        margin: 26px 0 4px;
+      }
+      article nav a {
+        margin-top: 0;
+      }
+      article img {
+        border: 2px solid;
+        border-radius: 6px;
+      }
+      aside {
+        grid-column: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px 10px;
+      }
+      aside button {
+        text-align: center;
+        font-weight: bold;
+      }
+      aside svg {
+        width: 85px;
+        display: block;
+        margin: auto;
+        filter: drop-shadow(3px 4px #30264a);
+      }
+      aside span {
+        display: inline-block;
+        margin-top: 8px;
+        background: #fffcf4;
+        padding: 1px 9px;
+        border-radius: 5px;
+      }
+      aside button:hover svg,
+      aside button[aria-pressed="true"] svg {
+        transform: translateY(-5px) rotate(-6deg);
+      }
+      aside button[aria-pressed="true"] span {
+        background: #30264a;
+        color: white;
+      }
+      footer {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 96vw;
+        font-weight: bold;
+      }
+      footer button {
+        font-weight: bold;
+      }
+      footer button:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 760px) {
+        header,
+        footer {
+          padding: 10px 12px;
+          gap: 13px;
+          font-size: 14px;
+        }
+        header strong {
+          font-size: 17px;
+        }
+        main {
+          display: flex;
+          flex-direction: column-reverse;
+          gap: 26px;
+          width: 92%;
+          margin: 30px auto 90px;
+        }
+        aside {
+          width: 100%;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 0;
+          font-size: 13px;
+        }
+        aside span {
+          padding: 1px 4px;
+        }
+        aside svg {
+          width: 60px;
+        }
+        .bar {
+          touch-action: auto;
+          cursor: auto;
+        }
+        article {
+          max-height: none;
+        }
+        article p {
+          font-size: 17px;
+        }
+        footer {
+          bottom: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      class="wall"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMax slice"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#aca3ff" />
+          <stop offset=".7" stop-color="#ffd4e9" />
+        </linearGradient>
+        <path
+          id="cloud"
+          d="M0 0h32v-20h36v-28h34v-22h64v22h22v28h48v20h28v16H0Z"
+          fill="#fff4fa"
+        />
+        <path
+          id="star"
+          d="M0-15 4-4 14 0 4 4 0 15-4 4-14 0-4-4Z"
+          fill="#fffce1"
+        />
+      </defs>
+      <path fill="url(#sky)" d="M0 0H1440V900H0Z" />
+      <use href="#cloud" x="-60" y="350" />
+      <use href="#cloud" x="750" y="235" />
+      <use href="#cloud" x="1250" y="465" />
+      <use href="#star" x="185" y="152" />
+      <use href="#star" x="640" y="109" />
+      <use href="#star" x="1270" y="185" />
+      <use href="#star" x="875" y="440" />
+      <g id="hills"></g>
+    </svg>
+    <header>
+      <strong>✿ Seif OS</strong><button data-page="home">Home</button
+      ><button data-page="about">About</button><a href="../cv.pdf">CV ↗</a>
+    </header>
+    <main>
+      <div class="window">
+        <div class="bar">
+          <span></span><button aria-label="Minimize window">−</button>
+        </div>
+        <article aria-live="polite"></article>
+      </div>
+      <aside aria-label="Project folders"></aside>
+    </main>
+    <footer>
+      <button aria-label="Home" data-page="home">⌂</button
+      ><a href="mailto:rahmani@seifelmoulouk.com">Email</a
+      ><a href="https://github.com/rsm23">GitHub</a><a href="index.html">All designs</a>
+    </footer>
+    <script src="shared.js"></script>
+    <script>
+      document.querySelector("#hills").innerHTML = [
+        "#9180e1",
+        "#6566bf",
+        "#413f8c",
+      ]
+        .map((color, i) => {
+          let d = "M0 900";
+          for (let x = 0; x < 1440; x += 16)
+            d +=
+              "V" +
+              16 *
+                Math.round(
+                  39 +
+                    i * 6 +
+                    4 * Math.sin(x / 170 + i * 3) +
+                    2 * Math.cos(x / 73 + i),
+                ) +
+              "h16";
+          return `<path fill="${color}" d="${d}V900Z"/>`;
+        })
+        .join("");
+      const colors = ["#ffcb59", "#91e3c5", "#ffa8ba", "#8ccfff"];
+      document.querySelector("aside").innerHTML = projects
+        .map(
+          (
+            p,
+            i,
+          ) => `<button data-page="${i}"><svg viewBox="0 0 96 78" aria-hidden="true">
+<g stroke="#30264a" stroke-width="3" stroke-linejoin="round"><path fill="${colors[i]}" d="M6 69V10H11V5H39L48 15H84V20H89V69Z"/>
+<path fill="white" d="M12 19H81V50H12Z"/><path fill="${colors[i]}" d="M5 26H91V65H86V70H10V65H5Z"/></g>
+<path fill="#30264a" d="M34 40h5v9h-5zm22 0h5v9h-5zm-16 11h5v4h6v-4h5v5h-5v3h-6v-3h-5z"/></svg><span>${p.name}</span></button>`,
+        )
+        .join("");
+      const panel = document.querySelector(".window"),
+        bar = panel.querySelector(".bar"),
+        content = panel.querySelector("article");
+      function show(page) {
+        panel.hidden = false;
+        panel.style.transform = "";
+        bar.querySelector("span").textContent =
+          page === "home"
+            ? "Welcome.txt"
+            : page === "about"
+              ? "About.txt"
+              : projects[page].name;
+        content.innerHTML =
+          page === "home"
+            ? `<h1>Hi, I’m Seif El<br>Moulouk Rahmani.</h1><p>I’m a full-stack developer. Open a folder to explore one of my open-source projects.</p><button data-page="0">Open MacScope</button>`
+            : page === "about"
+              ? about + "<nav>" + contact + "</nav>"
+              : detail(projects[page]);
+        content.scrollTop = 0;
+        document
+          .querySelectorAll("aside button")
+          .forEach((b) =>
+            b.setAttribute("aria-pressed", b.dataset.page === page),
+          );
+      }
+      show("home");
+      document.addEventListener("click", (e) => {
+        const button = e.target.closest("[data-page]");
+        if (button) show(button.dataset.page);
+        if (e.target.closest(".bar button")) {
+          panel.hidden = true;
+          document
+            .querySelectorAll("aside button")
+            .forEach((b) => b.setAttribute("aria-pressed", "false"));
+          document.querySelector("header button").focus();
+        }
+      });
+      bar.onpointerdown = (e) => {
+        if (innerWidth <= 760 || e.target.closest("button")) return;
+        bar.setPointerCapture(e.pointerId);
+        const rect = panel.getBoundingClientRect(),
+          matrix = new DOMMatrix(
+            getComputedStyle(panel).transform === "none"
+              ? undefined
+              : getComputedStyle(panel).transform,
+          );
+        bar.onpointermove = (m) => {
+          const dx = Math.max(
+            -rect.left,
+            Math.min(innerWidth - rect.right, m.clientX - e.clientX),
+          );
+          const dy = Math.max(
+            54 - rect.top,
+            Math.min(innerHeight - 100 - rect.top, m.clientY - e.clientY),
+          );
+          panel.style.transform = `translate(${matrix.e + dx}px,${matrix.f + dy}px)`;
+        };
+      };
+      bar.onlostpointercapture = () => (bar.onpointermove = null);
+      window.onresize = () => (panel.style.transform = "");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Portfolio designs — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <style>
+      body {
+        padding: 5vw;
+        color: #191927;
+        background: #f4f4f7;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 112px);
+        letter-spacing: -0.07em;
+        margin: 8vw 0 3vw;
+        line-height: 1;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2vw;
+      }
+      main a {
+        text-decoration: none;
+      }
+      img {
+        border-radius: 8px;
+        box-shadow: 0 6px 20px #0001;
+      }
+      h2 {
+        font-size: 28px;
+        letter-spacing: -0.05em;
+        margin-top: 12px;
+      }
+      p {
+        color: #555563;
+      }
+      @media (max-width: 850px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        header {
+          font-size: 14px;
+        }
+        h1 {
+          margin: 48px 0 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Seif El Moulouk Rahmani</strong
+      ><a href="../index.html">Current site</a>
+    </header>
+    <h1>Portfolio designs</h1>
+    <main>
+      <a href="signal.html"
+        ><img
+          src="signal.jpg"
+          alt="Cobalt homepage with a lime wire sculpture"
+        />
+        <h2>Signal ↗</h2>
+        <p>
+          Move your pointer over the sculpture, then explore the project index.
+        </p></a
+      >
+      <a href="desktop.html"
+        ><img src="desktop.jpg" alt="Pixel hills and four smiling folders" />
+        <h2>Seif OS ↗</h2>
+        <p>Open a folder, drag the window or read the About file.</p></a
+      >
+      <a href="folio.html"
+        ><img
+          src="folio.jpg"
+          alt="Serif masthead and a gallery of product screenshots"
+        />
+        <h2>Folio ↗</h2>
+        <p>
+          Browse the gallery and select a screenshot for project details.
+        </p></a
+      >
+    </main>
+  </body>
+</html>
