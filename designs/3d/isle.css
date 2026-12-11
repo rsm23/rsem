@@ -1,0 +1,74 @@
+body {
+  background: linear-gradient(#fff4d5, #c5f2e7 44%, #83dbd8);
+  color: #163d44;
+}
+header,
+footer {
+  font-weight: 600;
+}
+main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.intro {
+  text-align: center;
+  width: 92%;
+}
+h1 {
+  font: bold clamp(52px, 6.6vw, 114px)/0.95 Georgia;
+  letter-spacing: -0.08em;
+}
+.intro p {
+  font-size: clamp(16px, 1.4vw, 25px);
+  letter-spacing: -0.03em;
+  margin-top: 12px;
+}
+.stage {
+  width: 100%;
+  flex: 1;
+  min-height: 402px;
+}
+.places {
+  display: flex;
+  gap: 4vw;
+  align-items: center;
+  justify-content: center;
+  width: 94%;
+}
+.places nav {
+  gap: 4px;
+  padding: 5px;
+  border-radius: 32px;
+  background: #ffffff8a;
+}
+.places nav button {
+  border-radius: 26px;
+  padding: 10px 18px;
+  font-weight: bold;
+}
+.places button[aria-pressed="true"] {
+  background: #163d44;
+  color: white;
+}
+.dial {
+  width: min(360px, 92%);
+}
+@media (max-width: 940px) {
+  .places {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .places nav button {
+    padding: 9px 2vw;
+    font-size: clamp(12px, 3vw, 16px);
+  }
+  .intro p {
+    max-width: 31ch;
+    margin: 12px auto 0;
+  }
+  .stage {
+    min-height: 305px;
+  }
+}

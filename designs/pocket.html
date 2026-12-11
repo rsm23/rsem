@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Pocket Studio — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="3d/stage.css" />
+    <link rel="stylesheet" href="3d/pocket.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html">All designs</a>
+      <nav>
+        <button data-about>About me</button
+        ><a href="mailto:rahmani@seifelmoulouk.com">Email ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="copy">
+        <h1>Seif El <br />Moulouk <br />Rahmani</h1>
+        <p>Full-stack developer. Four open-source projects in your pocket.</p>
+        <div class="dial">
+          <button id="prev" aria-label="Previous project">←</button
+          ><button data-project="0" aria-live="polite">
+            <strong id="project">MacScope</strong
+            ><span id="kind">Native macOS monitor</span></button
+          ><button id="next" aria-label="Next project">→</button>
+        </div>
+      </div>
+      <div class="stage" style="--poster: url(3d/pocket.webp)">
+        <canvas aria-label="Pocket Studio interactive 3D scene"></canvas>
+      </div>
+    </main>
+    <footer>
+      <button id="motion">Pause motion</button
+      ><span class="hint"
+        >Swipe to switch projects or press the console buttons</span
+      ><a href="../cv.pdf">View CV ↗</a>
+    </footer>
+    <dialog aria-label="Details">
+      <button data-close aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <script src="shared.js"></script>
+    <script src="collection.js"></script>
+    <script src="3d/engine.min.js"></script>
+    <script src="3d/stage.js"></script>
+    <script src="3d/pocket.js"></script>
+  </body>
+</html>
