@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>B-Sides — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="sides.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html">All designs</a>
+      <nav>
+        <button data-about>About me</button
+        ><a href="mailto:rahmani@seifelmoulouk.com">Email ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div class="copy">
+        <h1>Seif El Moulouk<br />Rahmani</h1>
+        <p>
+          Full-stack developer. Four open-source projects from my personal
+          collection.
+        </p>
+        <div id="tracks"></div>
+      </div>
+      <div class="player">
+        <button class="record" data-project="0">
+          <span class="disc"></span>
+          <span class="sleeve"
+            ><span id="title"></span
+            ><svg viewBox="0 0 400 290" aria-hidden="true"></svg
+            ><span class="bottom"><b></b><span>33⅓</span></span></span
+          >
+        </button>
+        <div class="controls">
+          <button aria-label="Previous record">←</button
+          ><button class="open" aria-live="polite"></button
+          ><button aria-label="Next record">→</button>
+        </div>
+      </div>
+    </main>
+    <dialog aria-label="Details">
+      <button data-close aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <script src="shared.js"></script>
+    <script src="collection.js"></script>
+    <script src="sides.js"></script>
+  </body>
+</html>

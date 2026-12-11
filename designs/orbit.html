@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Night Atlas — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="orbit.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html">All designs</a>
+      <nav>
+        <button data-about>About me</button
+        ><a href="mailto:rahmani@seifelmoulouk.com">Email ↗</a>
+      </nav>
+    </header>
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <div class="intro">
+        <h1>Seif El Moulouk Rahmani</h1>
+        <p>Full-stack developer. Choose a planet to explore my work.</p>
+      </div>
+      <div class="sky"></div>
+      <div class="log">
+        <button id="map" aria-pressed="false">✧ Trace constellation</button
+        ><span aria-live="polite"></span>
+      </div>
+    </main>
+    <dialog aria-label="Details">
+      <button data-close aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <script src="shared.js"></script>
+    <script src="collection.js"></script>
+    <script src="orbit.js"></script>
+  </body>
+</html>

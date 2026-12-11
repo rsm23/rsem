@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Loose Type — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="toss.css" />
+  </head>
+  <body>
+    <header>
+      <a href="index.html">All designs</a>
+      <nav>
+        <button data-about>About me</button
+        ><a href="mailto:rahmani@seifelmoulouk.com">Email ↗</a>
+      </nav>
+    </header>
+    <main>
+      <div id="board">
+        <h1 aria-label="Seif El Moulouk Rahmani">SEIF</h1>
+        <div class="stickers"></div>
+      </div>
+      <div class="bio">
+        <div>
+          <strong>Seif El Moulouk Rahmani</strong>
+          <p>Full-stack developer</p>
+        </div>
+        <p>
+          Tap a sticker to open a project.<br />Drag and release to throw it.
+        </p>
+        <button id="mix">Shuffle ↻</button>
+      </div>
+    </main>
+    <dialog aria-label="Details">
+      <button data-close aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <script src="shared.js"></script>
+    <script src="collection.js"></script>
+    <script src="toss.js"></script>
+  </body>
+</html>
