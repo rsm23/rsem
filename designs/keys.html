@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Keystroke — Seif El Moulouk Rahmani</title>
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="scroll/story.css" />
+  </head>
+  <body class="keys">
+    <main>
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <a href="index.html">All designs</a>
+        <nav>
+          <button data-about>About me</button
+          ><a href="mailto:rahmani@seifelmoulouk.com">Email ↗</a>
+        </nav>
+      </header>
+      <section class="copy">
+        <div id="cover">
+          <h1>Seif El Moulouk Rahmani</h1>
+          <p>Full-stack developer</p>
+          <button id="begin">Scroll to disassemble ↓</button>
+        </div>
+        <div id="chapter" hidden>
+          <span id="type"></span>
+          <h2></h2>
+          <p></p>
+          <button data-project="0">View project ↗</button>
+        </div>
+      </section>
+      <nav id="stops" aria-label="Jump to project"></nav>
+      <footer>
+        <button id="pause">Pause motion</button><output aria-live="off"></output
+        ><button id="next">Next ↓</button>
+      </footer>
+    </main>
+    <dialog aria-label="Details">
+      <button data-close aria-label="Close">×</button>
+      <article></article>
+    </dialog>
+    <script src="shared.js"></script>
+    <script src="collection.js"></script>
+    <script src="3d/engine.min.js"></script>
+    <script src="scroll/story.js"></script>
+    <script src="scroll/keys.js"></script>
+  </body>
+</html>

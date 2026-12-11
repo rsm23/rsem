@@ -1,0 +1,352 @@
+html {
+  scroll-behavior: auto;
+}
+body {
+  height: 500svh;
+  color: #fff;
+  --accent: #a5fff4;
+  background: #021129;
+}
+main,
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+main {
+  isolation: isolate;
+  overflow: hidden;
+}
+canvas {
+  z-index: -2;
+  pointer-events: none;
+}
+header,
+footer {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 550;
+}
+header {
+  top: max(22px, 4svh);
+}
+footer {
+  bottom: max(20px, 4svh);
+}
+header a {
+  text-decoration: none;
+}
+button:hover,
+a:hover {
+  text-decoration: underline;
+}
+.copy {
+  position: absolute;
+  left: 7%;
+  top: 49%;
+  transform: translateY(-50%);
+  width: 43%;
+}
+h1,
+#chapter h2 {
+  font:
+    400 clamp(58px, 7.8vw, 146px)/0.93 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.copy p {
+  font-size: clamp(18px, 1.55vw, 26px);
+  line-height: 1.4;
+  margin-top: 22px;
+  max-width: 34ch;
+  letter-spacing: -0.02em;
+}
+.copy button {
+  margin-top: 32px;
+  border-bottom: 1px solid;
+  padding: 6px 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+#type {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+#stops {
+  position: absolute;
+  right: 3.2%;
+  top: 50%;
+  transform: translateY(-50%);
+  gap: 0;
+  flex-direction: column;
+}
+#stops button {
+  width: 44px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+#stops span {
+  position: absolute;
+  right: 42px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #141426;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  font-size: 14px;
+}
+#stops button:hover span,
+#stops button:focus-visible span {
+  opacity: 1;
+}
+#stops button:after {
+  content: "";
+  border: 1.5px solid;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+#stops [aria-current="true"]:after {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px #8884;
+}
+output {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+.drive {
+  background: #180f35;
+  --accent: #ffe68d;
+}
+.drive .copy {
+  top: 22%;
+  text-align: center;
+  left: 6%;
+  width: 88%;
+  text-shadow: 0 2px 15px #210c54;
+}
+.drive h1,
+.drive #chapter h2 {
+  font:
+    italic 900 clamp(46px, 6.6vw, 128px)/0.94 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.075em;
+  text-transform: uppercase;
+}
+.drive .copy p {
+  margin: 12px auto 0;
+  max-width: 64ch;
+}
+.drive #type {
+  margin-bottom: 8px;
+}
+.drive .copy button {
+  margin-top: 10px;
+}
+.drive #chapter p {
+  display: none;
+}
+.keys {
+  background: #e8e7e1;
+  color: #262825;
+  --accent: #bc3516;
+}
+.keys h1,
+.keys #chapter h2 {
+  font:
+    bold clamp(52px, 7.45vw, 154px)/0.9 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.085em;
+}
+.keys .copy button {
+  background: #202421;
+  color: white;
+  padding: 13px 20px;
+  border-radius: 6px;
+}
+.keys #chapter h2 {
+  font-size: 6.4vw;
+}
+.keys .copy {
+  width: 39%;
+}
+.tide .copy {
+  text-shadow: 0 2px 22px #021732;
+}
+dialog {
+  border-radius: 16px;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  header,
+  footer {
+    font-size: 14px;
+    left: 5%;
+    right: 5%;
+  }
+  .copy,
+  .keys .copy,
+  .drive .copy {
+    top: 13%;
+    transform: none;
+    width: 90%;
+    left: 5%;
+    text-align: center;
+  }
+  h1,
+  .keys h1,
+  .drive h1,
+  #chapter h2,
+  .keys #chapter h2,
+  .drive #chapter h2 {
+    font-size: min(11vw, 7.3svh);
+    line-height: 0.98;
+  }
+  .copy p,
+  .drive .copy p {
+    font-size: 17px;
+    margin: 12px auto 0;
+  }
+  .copy button,
+  .drive .copy button {
+    margin-top: 12px;
+  }
+  #chapter p {
+    display: none;
+  }
+  #type {
+    margin-bottom: 8px;
+  }
+  #stops {
+    top: 66%;
+    right: 0;
+  }
+  #stops button {
+    height: 34px;
+    width: 36px;
+  }
+  output {
+    font-size: 12px;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 1/1) {
+  header,
+  footer {
+    font-size: 13px;
+    top: 10px;
+  }
+  footer {
+    top: auto;
+    bottom: 10px;
+  }
+  .copy,
+  .drive .copy,
+  .keys .copy {
+    left: 5%;
+    width: 42%;
+    top: 49%;
+    transform: translateY(-50%);
+    text-align: left;
+  }
+  h1,
+  .keys h1,
+  .drive h1,
+  #chapter h2,
+  .keys #chapter h2,
+  .drive #chapter h2 {
+    font-size: min(6vw, 13svh);
+  }
+  .copy p {
+    margin: 8px 0 0;
+    font-size: 15px;
+  }
+  #chapter p {
+    display: none;
+  }
+  .copy button {
+    margin-top: 8px;
+  }
+  #stops {
+    top: 50%;
+  }
+  .drive .copy {
+    background: #160e395e;
+    border-radius: 12px;
+    padding: 12px;
+  }
+}
+
+.tide header,
+.tide footer,
+.drive header,
+.drive footer {
+  text-shadow:
+    0 1px 5px #030721,
+    0 1px 12px #030721;
+}
+.tide main:before,
+.drive main:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    #00041f55,
+    transparent 11%,
+    transparent 87%,
+    #000217aa
+  );
+}
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .drive .copy {
+    top: 11%;
+  }
+  .drive .copy button {
+    margin-top: 5px;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .poster .copy {
+    background: #06102cbd;
+    color: white;
+    border-radius: 12px;
+    padding: 12px;
+    --accent: white;
+  }
+  .keys .poster .copy {
+    background: #fffef1e6;
+    color: #202421;
+    --accent: #bc3516;
+  }
+}
+@media (min-aspect-ratio: 17/10) and (min-height: 551px) {
+  .drive h1,
+  .drive #chapter h2 {
+    font-size: 10vh;
+  }
+  .drive .copy {
+    top: 20%;
+  }
+  .drive .copy p {
+    font-size: 2.5vh;
+  }
+  .drive .copy button {
+    margin-top: 4px;
+  }
+}
