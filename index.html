@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://seifelmoulouk.com/" />
     <link rel="icon" href="assets/keystroke/mark.svg" />
     <link rel="stylesheet" href="designs/shared.css" />
-    <link rel="stylesheet" href="assets/keystroke/home.css?v=purple3" />
+    <link rel="stylesheet" href="assets/keystroke/home.css?v=profile2" />
     <script defer src="designs/shared.js?v=keys2"></script>
     <script defer src="assets/keystroke/home.js?v=purple3"></script>
     <script defer src="designs/3d/engine.min.js"></script>
@@ -89,25 +89,50 @@
         <button id="next">Next ↓</button>
       </footer>
     </main>
-    <dialog aria-label="Details">
-      <button data-close aria-label="Close">×</button>
+    <dialog aria-labelledby="modal-heading">
+      <div class="modal-bar">
+        <img src="assets/keystroke/mark.svg" width="22" height="22" alt="" />
+        <span id="modal-heading"
+          ><span>About me</span><span>Project details</span></span
+        >
+        <button type="button" data-close aria-label="Close">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5 19 19M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
       <article></article>
     </dialog>
     <template id="profile">
-      <h2>Seif El Moulouk Rahmani</h2>
-      <p>
-        I’m a senior full-stack engineer based in Vénissieux, France. Since
-        2013, I’ve built web applications, APIs and tools for people who work
-        with documents and data.
+      <h2 class="profile-name">Seif El Moulouk Rahmani</h2>
+      <p class="profile-role">
+        Senior full-stack engineer · Vénissieux, France
       </p>
       <p>
-        At Skyged / Veectoria from 2019 to 2026, I built a web and mobile
-        platform that takes documents from scanners through text recognition,
-        conversion and PDF signing. I also worked on CRM and AI products.
+        I build software that automates the work people do with documents and
+        recordings. I started out as a freelance web developer in 2013. Today
+        I work mostly with TypeScript, Node.js, React and Vue.
       </p>
       <p>
-        My main tools are TypeScript, Node.js, React and Vue. For MacScope, I
-        use Swift and AppKit.
+        At Skyged / Veectoria, I designed and built
+        <strong>Veectoria Motion</strong>, a web and mobile app with a visual
+        workflow editor. People can use it to take a document straight from
+        a scanner, extract the text and sign the resulting PDF.
+      </p>
+      <p>
+        I also built the workflow engine and form editor for a CRM used by
+        <strong>over 4,000 customers</strong>. On the Veectoria Pulse team, I
+        designed an API and AI agents that turn recordings into transcripts and
+        meeting notes.
       </p>
       <nav>
         <a href="cv.pdf?v=e5790cd2072d" target="_blank" rel="noopener"
