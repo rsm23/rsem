@@ -16,10 +16,13 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
   const black = "#24282c",
     ivory = "#f1eddb",
     peach = "#ff5925";
-  box(base, black, 0, -0.52, 0, 4.92, 0.56, 4.92, 0.26);
-  box(base, "#a4a399", 0, -0.19, 0, 4.94, 0.27, 4.94, 0.13);
-  box(base, ivory, 0, -0.05, 0, 5, 0.31, 5, 0.15);
-  box(base, black, 0, 0.105, 0, 4.47, 0.05, 4.47, 0.025);
+  // Only the homepage has the fifth project. Center its longer case on the same pivot.
+  const extra = input?.spacebar ? 1.44 : 0;
+  const offset = extra / 2;
+  box(base, black, 0, -0.52, 0, 4.92, 0.56, 4.92 + extra, 0.26);
+  box(base, "#a4a399", 0, -0.19, 0, 4.94, 0.27, 4.94 + extra, 0.13);
+  box(base, ivory, 0, -0.05, 0, 5, 0.31, 5 + extra, 0.15);
+  box(base, black, 0, 0.105, 0, 4.47, 0.05, 4.47 + extra, 0.025);
   const silver = new T.MeshStandardMaterial({
     color: "#b8b8b4",
     metalness: 0.4,
@@ -33,12 +36,12 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
   });
   const switches = [];
   // Recessed fasteners, a milled seam and a USB-C socket on the rear edge.
-  box(base, "#454847", 0, -0.305, 0, 4.93, 0.038, 4.93, 0.018);
-  box(base, black, 0, -0.51, -2.46, 0.75, 0.23, 0.04, 0.019);
-  box(base, silver, 0, -0.51, -2.485, 0.48, 0.042, 0.016);
+  box(base, "#454847", 0, -0.305, 0, 4.93, 0.038, 4.93 + extra, 0.018);
+  box(base, black, 0, -0.51, -2.46 - offset, 0.75, 0.23, 0.04, 0.019);
+  box(base, silver, 0, -0.51, -2.485 - offset, 0.48, 0.042, 0.016);
   for (const x of [-1, 1])
     for (const z of [-1, 1]) {
-      const bolt = group(base, x * 2.35, 0.106, z * 2.35);
+      const bolt = group(base, x * 2.35, 0.106, z * (2.35 + offset));
       mesh(bolt, new T.CylinderGeometry(0.062, 0.062, 0.015, 16), silver);
       box(bolt, black, 0, 0.009, 0, 0.086, 0.004, 0.014).rotation.y =
         x * z * 0.65;
@@ -62,7 +65,7 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
     emissive: "#ff3b00",
     emissiveIntensity: 0.42,
   });
-  box(base, led, 0, -0.04, 2.5, 0.48, 0.047, 0.015, 0.007);
+  box(base, led, 0, -0.04, 2.5 + offset, 0.48, 0.047, 0.015, 0.007);
   function label(text, color) {
     const c = document.createElement("canvas");
     c.width = c.height = 512;
@@ -159,7 +162,7 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
       pad,
       [1, -1, -1, 1][i] * 1.085,
       0,
-      [1, 1, -1, -1][i] * 1.085,
+      [1, 1, -1, -1][i] * 1.085 - offset,
     );
     const cap = group(g),
       stem = group(g);
@@ -246,6 +249,56 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
       extension: -1,
     });
   }
+  function makeSpacebar(title) {
+    const key = group(pad, 0, 0, 2.17);
+    key.userData.key = switches.length;
+    const cap = group(key);
+    const plastic = new T.MeshStandardMaterial({
+      color: "#7924e9",
+      roughness: 0.43,
+      bumpMap: texture,
+      bumpScale: 0.0013,
+    });
+    for (const x of [-1.52, 0, 1.52]) {
+      box(key, black, x, 0.29, 0, 0.65, 0.31, 0.76, 0.07);
+      box(key, silver, x, 0.44, 0, 0.38, 0.26, 0.38, 0.04);
+    }
+    const shell = new T.RoundedBoxGeometry(4.23, 0.92, 1.32, 6, 0.17);
+    const vertices = shell.attributes.position;
+    for (let i = 0; i < vertices.count; i++) {
+      const y = vertices.getY(i) + 0.46;
+      vertices.setX(i, vertices.getX(i) * (1 - 0.046 * y));
+      vertices.setZ(i, vertices.getZ(i) * (1 - 0.14 * y));
+    }
+    mesh(cap, shell, plastic);
+    const decal = document.createElement("canvas");
+    decal.width = 1024;
+    decal.height = 224;
+    const ctx = decal.getContext("2d");
+    ctx.fillStyle = "#fffaff";
+    ctx.font = "bold 114px Arial";
+    ctx.textBaseline = "middle";
+    ctx.fillText(title, 203, 119, 810);
+    ctx.beginPath();
+    ctx.moveTo(60, 47);
+    ctx.lineTo(163, 112);
+    ctx.lineTo(60, 177);
+    ctx.fill();
+    const map = new T.CanvasTexture(decal);
+    map.colorSpace = T.SRGBColorSpace;
+    map.anisotropy = 4;
+    const face = mesh(
+      cap,
+      new T.PlaneGeometry(3.54, 0.775),
+      new T.MeshBasicMaterial({ map, transparent: true, depthWrite: false }),
+      0,
+      0.464,
+      0,
+    );
+    face.rotation.x = -Math.PI / 2;
+    return { cap, plastic, key, press: 0, hover: 0 };
+  }
+  const spacebar = extra ? makeSpacebar(input.spacebar) : null;
   pad.traverse((o) => {
     if (o.isMesh && !o.material.transparent) {
       o.castShadow = true;
@@ -367,7 +420,7 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
     lookY = 0;
   sun.target = pad;
   return (p, t, mobile, dt = 1 / 60) => {
-    const arrival = ease(p - 4);
+    const arrival = ease((p - 4.12) / 0.88);
     if (p > 4 && !tv) tv = television();
     pad.visible = arrival < 1;
     if (tv) tv.visible = arrival > 0;
@@ -384,8 +437,9 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
     const dist = mobile
       ? Math.max(14.8, 9.95 / camera.aspect)
       : Math.max(11.9, 14.4 / camera.aspect);
-    camera.position.set(0, 0, dist);
-    const scale = dist * 0.89;
+    const framing = dist * (1 + extra * 0.064 * (1 - arrival));
+    camera.position.set(0, 0, framing);
+    const scale = framing * 0.89;
     pad.position.set(
       mobile ? 0 : scale * camera.aspect * 0.185,
       mobile ? -scale * 0.146 : 0,
@@ -426,6 +480,22 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
     shadow.scale.setScalar(1 + 0.025 * Math.cos(t * 1.28));
     shadow.rotation.x = -1.05;
     sun.position.set(subject.position.x - 5, subject.position.y + 8, 4);
+    if (spacebar) {
+      const { cap, plastic, key } = spacebar;
+      const down = input.down === key.userData.key;
+      const hover = input.hover === key.userData.key;
+      spacebar.press = still
+        ? 0
+        : spacebar.press +
+          ((down ? 1 : 0) - spacebar.press) * (1 - Math.exp(-dt * 38));
+      spacebar.hover += ((!still && hover ? 1 : 0) - spacebar.hover) * follow;
+      const pulse = Math.sin(Math.PI * clamp((p - 4) / 0.46)) ** 2;
+      cap.position.y =
+        0.69 + 0.09 * spacebar.hover - 0.14 * Math.max(pulse, spacebar.press);
+      plastic.emissive
+        .setRGB(0.07, 0.015, 0.19)
+        .multiplyScalar(spacebar.hover + pulse);
+    }
     switches.forEach((s, i) => {
       const { cap, stem, spring, plastic } = s;
       const lift = clamp(1 - Math.abs(p - 1 - i));

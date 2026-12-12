@@ -199,7 +199,14 @@ function journey(build) {
       z,
     );
   }
-  const input = { x: 0, y: 0, hover: -1, down: -1, paused: false };
+  const input = {
+    spacebar: titles[lastStop],
+    x: 0,
+    y: 0,
+    hover: -1,
+    down: -1,
+    paused: false,
+  };
   const draw = build({
     T,
     scene,

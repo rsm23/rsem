@@ -125,7 +125,7 @@ canvas {
 }
 #stage {
   z-index: -1;
-  background: url(keyboard.webp) center/contain no-repeat;
+  background: url(keyboard.webp?v=5) center/contain no-repeat;
   pointer-events: none;
 }
 #stage.ready {
@@ -345,7 +345,7 @@ main.purple {
     background-size: min(42vw, 29vh);
   }
   #stage:not(.ready) {
-    background: url(keyboard-mobile.webp) center/contain no-repeat;
+    background: url(keyboard-mobile.webp?v=5) center/contain no-repeat;
   }
 }
 @media (max-height: 550px) and (min-aspect-ratio: 1/1) {
