@@ -237,6 +237,30 @@ dialog nav a:hover {
 dialog button {
   z-index: 1;
 }
+.profile-project {
+  display: grid;
+  grid-template-columns: clamp(44px, 12vw, 64px) 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  padding-block: 20px;
+  border-block: 1px solid #20242130;
+}
+.profile-project img {
+  height: auto;
+  border-radius: 20%;
+}
+.profile-project h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.profile-project p {
+  margin-top: 6px;
+}
+.profile-project nav {
+  margin-top: 12px;
+  gap: 8px 20px;
+  font-size: 0.94em;
+}
 @media (max-aspect-ratio: 1/1), (max-width: 700px) and (min-height: 551px) {
   header,
   footer {
