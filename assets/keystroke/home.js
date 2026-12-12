@@ -3,7 +3,14 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const range = () =>
   Math.max(1, document.documentElement.scrollHeight - innerHeight);
-const progress = () => 4 * clamp(scrollY / range());
+const purple = $("#no-ads-purple");
+const titles = [
+  "Home",
+  ...projects.map((p) => p.name),
+  $("#purple-title").textContent,
+];
+const lastStop = titles.length - 1;
+const progress = () => lastStop * clamp(scrollY / range());
 let paused = reduced.matches,
   chapter = -1,
   time = 0,
@@ -11,18 +18,17 @@ let paused = reduced.matches,
   last = 0,
   position = progress(),
   render;
-const titles = ["Home", ...projects.map((p) => p.name)];
 $("#stops").innerHTML = titles
   .map((name) => `<button aria-label="${name}"><span>${name}</span></button>`)
   .join("");
-const shortcuts = ["", "F", "I", "S", "E"];
+const shortcuts = ["", "F", "I", "S", "E", "P"];
 const stops = Array.from($("#stops").children);
 const copy = $(".copy");
 const bar = $(".progress i");
 
 function jump(index) {
   window.scrollTo({
-    top: (range() * index) / 4,
+    top: (range() * index) / lastStop,
     behavior: paused ? "instant" : "smooth",
   });
 }
@@ -35,7 +41,7 @@ $("#home").onclick = (e) => {
   jump(0);
 };
 $("#begin").onclick = () => jump(1);
-$("#next").onclick = () => jump((chapter + 1) % 5);
+$("#next").onclick = () => jump((chapter + 1) % titles.length);
 function profile() {
   dialog
     .querySelector("article")
@@ -48,6 +54,11 @@ function followAnchor() {
   if (["#about", "#experience", "#craft", "#contact"].includes(location.hash))
     profile();
   if (location.hash === "#work") jump(1);
+  if (location.hash === "#" + purple.id) {
+    window.scrollTo({ top: range(), behavior: "instant" });
+    position = lastStop;
+    refresh();
+  }
 }
 window.addEventListener("hashchange", followAnchor);
 followAnchor();
@@ -63,7 +74,7 @@ document.addEventListener("keydown", (e) => {
   }[e.key];
   if (direction) {
     e.preventDefault();
-    jump(Math.max(0, Math.min(4, chapter + direction)));
+    jump(Math.max(0, Math.min(lastStop, chapter + direction)));
   }
   const key = shortcuts.indexOf(e.key.toUpperCase()) - 1;
   if (key >= 0) jump(key + 1);
@@ -84,8 +95,11 @@ function show(index) {
   const direction = index - chapter;
   chapter = index;
   $("#intro").hidden = !!index;
-  $("#project").hidden = !index;
-  if (index) {
+  const isTV = index === lastStop;
+  purple.hidden = !isTV;
+  $("main").classList.toggle("purple", isTV);
+  $("#project").hidden = !index || isTV;
+  if (index && !isTV) {
     const p = projects[index - 1];
     $("#project h2").textContent = p.name;
     $("#project small").textContent = p.type;
@@ -93,10 +107,10 @@ function show(index) {
     $("[data-project]").dataset.project = index - 1;
   }
   stops.forEach((el, i) => el.setAttribute("aria-current", i === index));
-  $("#next").textContent = index === 4 ? "Top ↑" : "Next ↓";
-  $("#counter").textContent = "0" + index + " / 04";
+  $("#next").textContent = isTV ? "Top ↑" : "Next ↓";
+  $("#counter").textContent = "0" + index + " / 0" + lastStop;
   if (!paused && last) {
-    const el = index ? $("#project") : $("#intro");
+    const el = isTV ? purple : index ? $("#project") : $("#intro");
     el.getAnimations().forEach((a) => a.cancel());
     el.animate(
       [
@@ -123,7 +137,7 @@ function update(now) {
       : position + (target - position) * (1 - Math.exp(-dt * 17));
   const index = Math.round(position);
   if (index !== chapter) show(index);
-  bar.style.transform = "scaleX(" + position / 4 + ")";
+  bar.style.transform = "scaleX(" + position / lastStop + ")";
   last = now;
   if (render) render(paused ? index : position, time, dt);
   if ((render && !paused) || position !== target) refresh();
@@ -202,7 +216,12 @@ function journey(build) {
   const ray = new T.Raycaster(),
     pointer = new T.Vector2();
   function pick(e) {
-    if (dialog.open || e.target.closest("button,a,dialog")) return -1;
+    if (
+      chapter === lastStop ||
+      dialog.open ||
+      e.target.closest("button,a,dialog")
+    )
+      return -1;
     pointer.set(
       (e.clientX / innerWidth) * 2 - 1,
       1 - (e.clientY / innerHeight) * 2,

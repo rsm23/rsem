@@ -278,10 +278,99 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
     x = clamp(x);
     return x * x * x * (x * (x * 6 - 15) + 10);
   };
+  // The fifth homepage chapter trades the keypad for a vintage TV.
+  function television() {
+    const tv = group(scene);
+    box(tv, "#6530ac", 0, 0, 0, 5.75, 3.98, 2.4, 0.36);
+    box(tv, ivory, 0, 0, 1.05, 5.68, 3.91, 0.54, 0.24);
+    box(tv, black, -0.52, 0, 1.32, 4.23, 3.55, 0.26, 0.12);
+    const screen = document.createElement("canvas");
+    screen.width = 800;
+    screen.height = 640;
+    const ctx = screen.getContext("2d");
+    const gradient = ctx.createLinearGradient(0, 0, 0, 640);
+    gradient.addColorStop(0, "#a208fc");
+    gradient.addColorStop(1, "#290653");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 800, 640);
+    ctx.font = "900 142px Arial";
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fff9ee";
+    ctx.fillText("No Ads", 400, 290);
+    ctx.fillText("Purple", 400, 435);
+    ctx.beginPath();
+    ctx.moveTo(374, 78);
+    ctx.lineTo(446, 119);
+    ctx.lineTo(374, 160);
+    ctx.fill();
+    ctx.fillStyle = "#19043624";
+    for (let i = 0; i < 640; i += 5) ctx.fillRect(0, i, 800, 1);
+    const map = new T.CanvasTexture(screen);
+    map.colorSpace = T.SRGBColorSpace;
+    const glass = new T.PlaneGeometry(3.92, 3.19, 40, 32);
+    const v = glass.attributes.position;
+    for (let i = 0; i < v.count; i++) {
+      const x = v.getX(i) / 1.96,
+        y = v.getY(i) / 1.595;
+      v.setXYZ(
+        i,
+        v.getX(i) * (1 - 0.045 * y * y),
+        v.getY(i) * (1 - 0.05 * x * x),
+        0.16 * (1 - x * x) * (1 - y * y),
+      );
+    }
+    mesh(tv, glass, new T.MeshBasicMaterial({ map }), -0.52, 0, 1.46);
+    for (const y of [0.48, 1.29]) {
+      mesh(
+        tv,
+        new T.CylinderGeometry(0.358, 0.36, 0.25, 40),
+        black,
+        2.11,
+        y,
+        1.4,
+      ).rotation.x = Math.PI / 2;
+      mesh(
+        tv,
+        new T.CylinderGeometry(0.295, 0.295, 0.12, 40),
+        silver,
+        2.11,
+        y,
+        1.55,
+      ).rotation.x = Math.PI / 2;
+      box(tv, black, 2.11, y, 1.62, 0.061, 0.46, 0.04, 0.019).rotation.z =
+        y - 0.94;
+    }
+    for (let j = 0; j < 10; j++)
+      box(tv, black, 2.1, -0.23 - j * 0.139, 1.32, 0.81, 0.062, 0.045, 0.02);
+    for (const d of [-1, 1]) {
+      box(tv, black, 1.96 * d, -2.05, 0, 0.68, 0.39, 1.38, 0.085);
+      const rod = mesh(
+        tv,
+        new T.CylinderGeometry(0.024, 0.043, 1.9, 12),
+        silver,
+        0.67 * d,
+        2.62,
+        0,
+      );
+      rod.rotation.z = -d * 0.78;
+      mesh(tv, new T.SphereGeometry(0.081, 16, 10), black, 1.34 * d, 3.29, 0);
+    }
+    box(tv, black, 0, 2, 0, 0.89, 0.23, 0.65, 0.1);
+    tv.traverse((o) => {
+      if (o.isMesh && o.material.map !== map)
+        o.castShadow = o.receiveShadow = true;
+    });
+    return tv;
+  }
+  let tv;
   let lookX = 0,
     lookY = 0;
   sun.target = pad;
   return (p, t, mobile, dt = 1 / 60) => {
+    const arrival = ease(p - 4);
+    if (p > 4 && !tv) tv = television();
+    pad.visible = arrival < 1;
+    if (tv) tv.visible = arrival > 0;
     const still = input?.paused;
     // Keep an idle float while leaving chapter poses deterministic under reduced motion.
     const follow = still ? 1 : 1 - Math.exp(-dt * 9);
@@ -312,10 +401,31 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
       -0.09 * (1 - intro),
     );
     pad.position.y += 0.057 * Math.sin(t * 1.28) - 0.72 * intro;
-    shadow.position.set(pad.position.x + 0.4, pad.position.y - 2.37, -1);
+    pad.position.y += arrival * scale * 1.1;
+    if (tv && tv.visible) {
+      tv.position.set(
+        pad.position.x,
+        (mobile ? -scale * 0.172 : -0.38) -
+          scale * 1.1 * (1 - arrival) +
+          0.05 * Math.cos(t),
+        0,
+      );
+      tv.rotation.set(
+        0.14 + lookY * 0.055,
+        -0.59 * arrival + 0.22 + lookX * 0.09 + 0.025 * Math.sin(t),
+        -0.03,
+      );
+    }
+    const subject = arrival < 0.5 ? pad : tv;
+    sun.target = subject;
+    shadow.position.set(
+      subject.position.x + 0.4,
+      subject.position.y - 2.37,
+      -1,
+    );
     shadow.scale.setScalar(1 + 0.025 * Math.cos(t * 1.28));
     shadow.rotation.x = -1.05;
-    sun.position.set(pad.position.x - 5, pad.position.y + 8, 4);
+    sun.position.set(subject.position.x - 5, subject.position.y + 8, 4);
     switches.forEach((s, i) => {
       const { cap, stem, spring, plastic } = s;
       const lift = clamp(1 - Math.abs(p - 1 - i));

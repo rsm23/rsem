@@ -24,11 +24,11 @@
     <meta property="og:url" content="https://seifelmoulouk.com/" />
     <link rel="icon" href="assets/keystroke/mark.svg" />
     <link rel="stylesheet" href="designs/shared.css" />
-    <link rel="stylesheet" href="assets/keystroke/home.css?v=purple1" />
+    <link rel="stylesheet" href="assets/keystroke/home.css?v=purple2" />
     <script defer src="designs/shared.js?v=keys2"></script>
-    <script defer src="assets/keystroke/home.js"></script>
+    <script defer src="assets/keystroke/home.js?v=purple2"></script>
     <script defer src="designs/3d/engine.min.js"></script>
-    <script defer src="designs/scroll/keys.js?v=keys2"></script>
+    <script defer src="designs/scroll/keys.js?v=purple2"></script>
   </head>
   <body>
     <main>
@@ -38,7 +38,8 @@
         /></a>
         <nav aria-label="Main">
           <button id="bio">About</button
-          ><a href="cv.pdf?v=e5790cd2072d" target="_blank" rel="noopener">CV ↗</a
+          ><a href="cv.pdf?v=e5790cd2072d" target="_blank" rel="noopener"
+            >CV ↗</a
           ><a href="mailto:rahmani@seifelmoulouk.com">Email me ↗</a>
         </nav>
       </header>
@@ -58,13 +59,31 @@
             View project <span>↗</span>
           </button>
         </div>
+        <section id="no-ads-purple" aria-labelledby="purple-title" hidden>
+          <small>LG webOS TV</small>
+          <h2 id="purple-title">No Ads Purple</h2>
+          <p>
+            My unofficial Twitch player switches streams during ad breaks and
+            brings BetterTTV emotes to chat.
+          </p>
+          <nav aria-label="No Ads Purple">
+            <a
+              class="action"
+              href="https://github.com/rsm23/twitch-alt-player-webos#install-with-webos-homebrew-channel"
+              >Install with Homebrew ↗</a
+            >
+            <a href="https://github.com/rsm23/twitch-alt-player-webos"
+              >GitHub ↗</a
+            >
+          </nav>
+        </section>
       </section>
       <div id="stage"><canvas aria-hidden="true"></canvas></div>
       <nav id="stops" aria-label="Jump to project"></nav>
       <footer>
         <button id="motion" aria-pressed="false">Pause motion</button>
         <div class="progress">
-          <span id="counter">00 / 04</span>
+          <span id="counter">00 / 05</span>
           <div><i></i></div>
         </div>
         <button id="next">Next ↓</button>
@@ -90,27 +109,12 @@
         My main tools are TypeScript, Node.js, React and Vue. For MacScope, I
         use Swift and AppKit.
       </p>
-      <section class="profile-project" aria-labelledby="purple-title">
-        <img src="assets/projects/no-ads-purple.png" width="64" height="64" alt="" />
-        <div>
-          <h3 id="purple-title">No Ads Purple</h3>
-          <p>
-            I built this Twitch player for LG webOS TVs. It switches streams
-            during ad breaks and brings BetterTTV emotes to chat.
-          </p>
-          <nav aria-label="No Ads Purple">
-            <a href="https://github.com/rsm23/twitch-alt-player-webos"
-              >GitHub ↗</a
-            >
-            <a href="https://github.com/rsm23/twitch-alt-player-webos#install-with-webos-homebrew-channel"
-              >Install with Homebrew ↗</a
-            >
-          </nav>
-        </div>
-      </section>
       <nav>
-        <a href="cv.pdf?v=e5790cd2072d" target="_blank" rel="noopener">View CV ↗</a
-        ><a download="Seif-El-Moulouk-Rahmani-CV.pdf" href="cv.pdf?v=e5790cd2072d"
+        <a href="cv.pdf?v=e5790cd2072d" target="_blank" rel="noopener"
+          >View CV ↗</a
+        ><a
+          download="Seif-El-Moulouk-Rahmani-CV.pdf"
+          href="cv.pdf?v=e5790cd2072d"
           >Download CV</a
         >
       </nav>
@@ -136,7 +140,10 @@
       </style>
       <p>
         Open-source work on <a href="https://github.com/rsm23">GitHub</a>,
-        including <a href="https://github.com/rsm23/twitch-alt-player-webos">No Ads Purple for LG webOS</a>.
+        including
+        <a href="https://github.com/rsm23/twitch-alt-player-webos"
+          >No Ads Purple for LG webOS</a
+        >.
       </p></noscript
     >
   </body>

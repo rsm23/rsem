@@ -5,7 +5,7 @@
   scroll-behavior: auto;
 }
 body {
-  height: 500svh;
+  height: 600svh;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
@@ -237,29 +237,37 @@ dialog nav a:hover {
 dialog button {
   z-index: 1;
 }
-.profile-project {
-  display: grid;
-  grid-template-columns: clamp(44px, 12vw, 64px) 1fr;
-  gap: 16px;
-  margin-top: 24px;
-  padding-block: 20px;
-  border-block: 1px solid #20242130;
+#no-ads-purple {
+  --accent: #6629ab;
 }
-.profile-project img {
-  height: auto;
-  border-radius: 20%;
+#no-ads-purple nav {
+  margin-top: 28px;
+  pointer-events: auto;
+  gap: 12px 22px;
 }
-.profile-project h3 {
-  letter-spacing: -0.035em;
-  line-height: 1.15;
+#no-ads-purple a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
 }
-.profile-project p {
-  margin-top: 6px;
+#no-ads-purple .action {
+  margin: 0;
+  background: var(--accent);
+  box-shadow: 0 3px #371765;
 }
-.profile-project nav {
-  margin-top: 12px;
-  gap: 8px 20px;
-  font-size: 0.94em;
+#no-ads-purple .action:hover {
+  background: #51228a;
+}
+#no-ads-purple a:not(.action) {
+  text-decoration: underline;
+}
+main.purple #stage:not(.ready) {
+  background: url(../projects/no-ads-purple.png) 78% 50% / min(24vw, 44vh) auto
+    no-repeat;
+}
+main.purple {
+  --accent: #6629ab;
 }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) and (min-height: 551px) {
   header,
@@ -292,6 +300,20 @@ dialog button {
   #project p {
     display: none;
   }
+  #no-ads-purple nav {
+    margin-top: 14px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  #no-ads-purple .action {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  #no-ads-purple p {
+    font-size: 15px;
+    max-width: 38ch;
+    line-height: 1.28;
+  }
   .copy small {
     margin-bottom: 10px;
   }
@@ -314,6 +336,13 @@ dialog button {
   }
   footer {
     bottom: max(1.7svh, env(safe-area-inset-bottom));
+  }
+  #no-ads-purple nav {
+    justify-content: center;
+  }
+  main.purple #stage:not(.ready) {
+    background-position: 50% 75%;
+    background-size: min(42vw, 29vh);
   }
   #stage:not(.ready) {
     background: url(keyboard-mobile.webp) center/contain no-repeat;
@@ -350,6 +379,20 @@ dialog button {
   #project p {
     display: none;
   }
+  #no-ads-purple nav {
+    margin-top: 14px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  #no-ads-purple .action {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  #no-ads-purple p {
+    font-size: 15px;
+    max-width: 38ch;
+    line-height: 1.28;
+  }
   .action {
     margin-top: 10px;
     padding: 9px 14px;
@@ -357,5 +400,17 @@ dialog button {
   }
   #stops button {
     height: 30px;
+  }
+}
+@media (max-height: 700px) and (max-aspect-ratio: 1/1),
+  (max-height: 550px) and (min-aspect-ratio: 1/1) {
+  #no-ads-purple p {
+    display: none;
+  }
+  #no-ads-purple h2 {
+    font-size: min(9vw, 10svh);
+  }
+  #no-ads-purple nav {
+    gap: 4px 12px;
   }
 }
