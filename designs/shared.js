@@ -32,7 +32,7 @@ const projects = [
   type,
   description,
   stack,
-  image: "../assets/projects/" + file,
+  image: new URL("../assets/projects/" + file, document.currentScript.src).href,
   url: "https://" + name.toLowerCase() + ".seifelmoulouk.com/",
   source: "https://github.com/rsm23/" + name.toLowerCase(),
 }));
