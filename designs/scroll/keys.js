@@ -1,8 +1,9 @@
 journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
-  scene.background = new T.Color("#e8e7e1");
-  scene.add(new T.HemisphereLight("#fffef6", "#b0afbd", 1.37));
+  const daylight = new T.Color("#e8e7e1");
+  const fill = new T.HemisphereLight("#fffef6", "#b0afbd", 1.37);
+  scene.add(fill);
   const sun = place(scene, new T.DirectionalLight("#fff7e2", 2.05), -5, 8, 4);
-  place(scene, new T.DirectionalLight("#e5f2ff", 2.55), 4, 2, -5);
+  const rim = place(scene, new T.DirectionalLight("#e5f2ff", 2.55), 4, 2, -5);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   sun.castShadow = true;
@@ -420,6 +421,11 @@ journey(({ T, scene, camera, place, mesh, group, box, renderer, input }) => {
     lookY = 0;
   sun.target = pad;
   return (p, t, mobile, dt = 1 / 60) => {
+    const dark = input?.dark;
+    scene.background = dark ? null : daylight;
+    fill.intensity = dark ? 1.05 : 1.37;
+    rim.intensity = dark ? 3.4 : 2.55;
+    shadow.material.color.set(dark ? "#080912" : "#ffffff");
     const arrival = ease((p - 4.12) / 0.88);
     if (p > 4 && !tv) tv = television();
     pad.visible = arrival < 1;

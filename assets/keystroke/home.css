@@ -2,7 +2,81 @@
   --ink: #202421;
   --paper: #e8e7e1;
   --accent: #b5360d;
+  --surface: #faf9f5;
+  --muted: #53564d;
+  --rule: #20242120;
+  --purple: #6629ab;
+  --button-text: #fffdf6;
+  --button-hover: #374149;
+  --poster: url(keyboard.webp?v=5);
+  --mobile-poster: url(keyboard-mobile.webp?v=5);
+  color-scheme: light;
   scroll-behavior: auto;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121418;
+  --surface: #202329;
+  --ink: #f5f3ec;
+  --accent: #ff916a;
+  --purple: #c8a4ff;
+  --muted: #c1c4ce;
+  --rule: #ffffff24;
+  --button-text: #17191e;
+  --button-hover: #ffad87;
+  --poster: url(keyboard-dark.webp);
+  --mobile-poster: url(keyboard-dark-mobile.webp);
+}
+[data-theme="dark"] main {
+  background: radial-gradient(ellipse 52% 62% at 70% 50%, #282a32, transparent);
+}
+[data-theme="dark"] .copy p {
+  color: var(--muted);
+}
+[data-theme="dark"] .action {
+  box-shadow: 0 3px #a4a39e;
+}
+[data-theme="dark"] .progress div {
+  background: #ffffff40;
+}
+[data-theme="dark"] #stops [aria-current="true"]:after {
+  box-shadow: 0 0 0 5px #ffffff18;
+}
+[data-theme="dark"] dialog {
+  box-shadow:
+    0 0 0 1px var(--rule),
+    0 24px 80px #0007;
+}
+[data-theme="dark"] dialog::backdrop {
+  background: #040509a6;
+}
+[data-theme="dark"] #no-ads-purple .action {
+  background: var(--purple);
+  box-shadow: 0 3px #855dc3;
+}
+[data-theme="dark"] #no-ads-purple .action:hover {
+  background: #dec8ff;
+}
+#theme:not([hidden]) {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    inset 0 -3px var(--rule);
+}
+#theme[hidden],
+[data-theme="light"] .sun,
+[data-theme="dark"] .moon {
+  display: none;
+}
+#theme:hover {
+  background: var(--surface);
+}
+#theme:active {
+  transform: translateY(1px);
 }
 body {
   height: 600svh;
@@ -93,7 +167,7 @@ h1,
   gap: 24px;
   align-items: center;
   background: var(--ink);
-  color: #fffdf6;
+  color: var(--button-text);
   padding: 14px 21px;
   border-radius: 8px;
   box-shadow: 0 3px #0e100e;
@@ -110,7 +184,7 @@ h1,
   line-height: 1;
 }
 .action:hover {
-  background: #374149;
+  background: var(--button-hover);
 }
 .action:active {
   box-shadow: none;
@@ -125,7 +199,7 @@ canvas {
 }
 #stage {
   z-index: -1;
-  background: url(keyboard.webp?v=5) center/contain no-repeat;
+  background: var(--poster) center/contain no-repeat;
   pointer-events: none;
 }
 #stage.ready {
@@ -152,7 +226,7 @@ canvas {
   padding: 4px 10px;
   border-radius: 5px;
   background: var(--ink);
-  color: white;
+  color: var(--button-text);
   opacity: 0;
   pointer-events: none;
   font-size: 14px;
@@ -214,7 +288,7 @@ canvas {
 dialog {
   width: min(92vw, 660px);
   overflow: hidden;
-  background: #faf9f5;
+  background: var(--surface);
   color: var(--ink);
   border-radius: 18px;
   overscroll-behavior: contain;
@@ -241,7 +315,7 @@ dialog nav a:hover {
   align-items: center;
   gap: 10px;
   padding: 10px 14px 10px clamp(20px, 4vw, 32px);
-  border-bottom: 1px solid #20242120;
+  border-bottom: 1px solid var(--rule);
   font-size: 15px;
   font-weight: 600;
 }
@@ -280,7 +354,7 @@ dialog [data-close]:is(:hover, :focus-visible)::before {
   background: var(--ink);
 }
 dialog [data-close]:is(:hover, :focus-visible) svg {
-  color: white;
+  color: var(--button-text);
 }
 dialog [data-close]:active {
   transform: translateY(1px);
@@ -298,11 +372,11 @@ dialog .profile-name {
 }
 dialog .profile-role {
   margin-top: 8px;
-  color: #53564d;
+  color: var(--muted);
   font-size: 15px;
 }
 dialog article:has(.profile-name) nav + nav {
-  border-top: 1px solid #20242120;
+  border-top: 1px solid var(--rule);
   padding-top: 16px;
   margin-top: 18px;
   gap: 10px 18px;
@@ -313,7 +387,7 @@ dialog .profile-role + p {
 }
 
 #no-ads-purple {
-  --accent: #6629ab;
+  --accent: var(--purple);
 }
 #no-ads-purple nav {
   margin-top: 28px;
@@ -342,7 +416,7 @@ main.purple #stage:not(.ready) {
     no-repeat;
 }
 main.purple {
-  --accent: #6629ab;
+  --accent: var(--purple);
 }
 @media (max-aspect-ratio: 1/1), (max-width: 700px) and (min-height: 551px) {
   header,
@@ -352,6 +426,16 @@ main.purple {
   }
   header {
     top: max(2svh, env(safe-area-inset-top));
+  }
+  [data-theme="dark"] main {
+    background: radial-gradient(
+      ellipse 70% 41% at 50% 65%,
+      #282a32,
+      transparent
+    );
+  }
+  header nav {
+    gap: clamp(10px, 4vw, 25px);
   }
   #home img {
     width: 30px;
@@ -420,7 +504,7 @@ main.purple {
     background-size: min(42vw, 29vh);
   }
   #stage:not(.ready) {
-    background: url(keyboard-mobile.webp?v=5) center/contain no-repeat;
+    background: var(--mobile-poster) center/contain no-repeat;
   }
 }
 @media (max-height: 550px) and (min-aspect-ratio: 1/1) {

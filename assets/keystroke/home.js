@@ -142,6 +142,30 @@ function update(now) {
   if (render) render(paused ? index : position, time, dt);
   if ((render && !paused) || position !== target) refresh();
 }
+const themeButton = $("#theme");
+const themeRoot = document.documentElement;
+function applyTheme(theme) {
+  themeRoot.dataset.theme = theme;
+  const label =
+    theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  themeButton.title = label;
+  themeButton.setAttribute("aria-label", label);
+  $('meta[name="theme-color"]').content = getComputedStyle(themeRoot)
+    .getPropertyValue("--paper")
+    .trim();
+  refresh();
+}
+themeButton.onclick = () => {
+  const theme = themeRoot.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(theme);
+  try {
+    localStorage.setItem("keystroke-theme", theme);
+  } catch {
+    // The switch still works for this page when storage is disabled.
+  }
+};
+applyTheme(themeRoot.dataset.theme);
+themeButton.hidden = false;
 motion(paused);
 window.addEventListener("scroll", refresh, { passive: true });
 window.addEventListener("resize", refresh);
@@ -159,12 +183,15 @@ function journey(build) {
     motion(true);
     document.body.style.cursor = "";
   }
-  if (!window.THREE || !canvas.getContext("webgl2", { antialias: true }))
+  if (
+    !window.THREE ||
+    !canvas.getContext("webgl2", { antialias: true, alpha: true })
+  )
     return fallback();
   const T = THREE;
   let renderer;
   try {
-    renderer = new T.WebGLRenderer({ canvas, antialias: true });
+    renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   } catch {
     fallback();
     return;
@@ -299,6 +326,7 @@ function journey(build) {
       pendingPointer = null;
     }
     input.paused = paused;
+    input.dark = themeRoot.dataset.theme === "dark";
     draw(p, t, portrait.matches, dt);
     renderer.render(scene, camera);
     if (!stage.classList.contains("ready")) stage.classList.add("ready");

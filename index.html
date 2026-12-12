@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -11,7 +11,19 @@
       name="description"
       content="Explore Seif El Moulouk Rahmani’s open-source projects, from native macOS tools to self-hosted web platforms. View experience, code and CV."
     />
-    <meta name="theme-color" content="#e8e7e1" />
+    <meta name="theme-color" content="#121418" />
+    <script>
+      // Apply an explicit preference before the first paint.
+      try {
+        if (localStorage.getItem("keystroke-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content =
+            "#e8e7e1";
+        }
+      } catch {
+        // Storage can be disabled. Dark is the default.
+      }
+    </script>
     <link rel="canonical" href="https://seifelmoulouk.com/" />
     <meta
       property="og:title"
@@ -24,11 +36,11 @@
     <meta property="og:url" content="https://seifelmoulouk.com/" />
     <link rel="icon" href="assets/keystroke/mark.svg" />
     <link rel="stylesheet" href="designs/shared.css" />
-    <link rel="stylesheet" href="assets/keystroke/home.css?v=profile2" />
+    <link rel="stylesheet" href="assets/keystroke/home.css?v=theme1" />
     <script defer src="designs/shared.js?v=keys2"></script>
-    <script defer src="assets/keystroke/home.js?v=purple3"></script>
+    <script defer src="assets/keystroke/home.js?v=theme1"></script>
     <script defer src="designs/3d/engine.min.js"></script>
-    <script defer src="designs/scroll/keys.js?v=purple3"></script>
+    <script defer src="designs/scroll/keys.js?v=theme1"></script>
   </head>
   <body>
     <main>
@@ -41,6 +53,35 @@
           ><a href="cv.pdf?v=e5790cd2072d" target="_blank" rel="noopener"
             >CV ↗</a
           ><a href="mailto:rahmani@seifelmoulouk.com">Email me ↗</a>
+          <button
+            id="theme"
+            hidden
+            type="button"
+            aria-label="Switch to light mode"
+          >
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <g class="sun">
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                />
+              </g>
+              <path
+                class="moon"
+                d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9 9 0 1 0 10.9 10.9Z"
+              />
+            </svg>
+          </button>
         </nav>
       </header>
       <section class="copy" aria-label="Portfolio">
@@ -119,14 +160,14 @@
       </p>
       <p>
         I build software that automates the work people do with documents and
-        recordings. I started out as a freelance web developer in 2013. Today
-        I work mostly with TypeScript, Node.js, React and Vue.
+        recordings. I started out as a freelance web developer in 2013. Today I
+        work mostly with TypeScript, Node.js, React and Vue.
       </p>
       <p>
         At Skyged / Veectoria, I designed and built
         <strong>Veectoria Motion</strong>, a web and mobile app with a visual
-        workflow editor. People can use it to take a document straight from
-        a scanner, extract the text and sign the resulting PDF.
+        workflow editor. People can use it to take a document straight from a
+        scanner, extract the text and sign the resulting PDF.
       </p>
       <p>
         I also built the workflow engine and form editor for a CRM used by
