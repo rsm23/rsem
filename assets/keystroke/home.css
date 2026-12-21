@@ -507,6 +507,11 @@ main.purple {
     background: var(--mobile-poster) center/contain no-repeat;
   }
 }
+@media (max-width: 360px) {
+  header nav {
+    column-gap: 6px;
+  }
+}
 @media (max-height: 550px) and (min-aspect-ratio: 1/1) {
   header,
   footer {

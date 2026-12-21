@@ -1,0 +1,20 @@
+url: https://seifelmoulouk.com
+baseurl: ""
+timezone: Europe/Paris
+future: false
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - CNAME
+  - Gemfile
+  - Gemfile.lock
+  - vendor/bundle/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: blog-post
+      permalink: /blog/:title/
+      lang: en
