@@ -1,0 +1,16 @@
+{%- assign share_url = page.url | replace: '/index.html', '/' | absolute_url -%}
+{%- assign encoded_url = share_url | url_encode -%}
+{%- assign encoded_title = page.title | url_encode -%}
+<details class="blog-share" data-share-url="{{ share_url | escape }}" data-share-title="{{ page.title | escape }}">
+  <summary>{{ include.label | escape }}</summary>
+  <div class="share-options">
+    <button type="button" data-native-share hidden>Share via device</button>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ encoded_url }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ encoded_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://x.com/intent/tweet?url={{ encoded_url }}&amp;text={{ encoded_title }}" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="https://wa.me/?text={{ encoded_title }}%20{{ encoded_url }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button type="button" data-copy-link hidden>Copy link</button>
+  </div>
+  <p class="share-status" data-share-status role="status"></p>
+  <input class="share-link" data-share-link aria-label="Link to share" type="url" value="{{ share_url | escape }}" readonly hidden>
+</details>

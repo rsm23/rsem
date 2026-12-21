@@ -8,6 +8,7 @@ layout: blog
       <p class="post-summary">{{ page.description | escape }}</p>
     {% endif %}
     <time lang="en" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+    {% include blog-share.html label="Share post" %}
   </header>
   <div class="prose">
     {{ content }}

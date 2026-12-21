@@ -7,6 +7,7 @@ permalink: /blog/
 <header class="archive-header">
   <h1>Blog</h1>
   <p>{{ page.description | escape }}</p>
+  {% include blog-share.html label="Share blog" %}
 </header>
 
 {% if site.posts.size > 0 %}
